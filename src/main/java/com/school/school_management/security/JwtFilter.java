@@ -21,6 +21,13 @@ public class JwtFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
             throws ServletException, IOException {
+
+        String path = req.getRequestURI();
+        if(path.startsWith("/api/auth/") || path.startsWith("/h2-console")){
+            chain.doFilter(req, res);
+            return;
+        }
+
         String auth = req.getHeader("Authorization");
         if(auth != null && auth.startsWith("Bearer ")){
             String token = auth.substring(7);
